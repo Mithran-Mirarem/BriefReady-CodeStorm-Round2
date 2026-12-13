@@ -1,0 +1,4 @@
+CODE STORM BriefReady Scope Control Room
+Build: V9.1 — state-consistency, stale-diff and local-privacy corrections
+Includes V9 conflict reconciliation, V8 scope-classification correction and V7 browser-finding fixes.
+Verification: 100 automated checks and 19 headless Chromium interaction checks passed. Participant browser acceptance and public deployment checks remain manual release gates.

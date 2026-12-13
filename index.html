@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#171915" />
+  <meta name="description" content="BriefReady turns vague client requests into evidence-linked, editable project briefs." />
+  <title>BriefReady — Scope Control Room</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="top">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="BriefReady home"><span class="brand-mark">b.</span><span>briefready<span class="brand-period">/</span></span></a>
+      <div class="side-label">YOUR WORKBENCH</div>
+      <button class="nav-item active" id="newAnalysisBtn"><span>＋</span> New brief <kbd>N</kbd></button>
+      <button class="nav-item" id="examplesBtn"><span>↗</span> Sample requests</button>
+      <div class="sidebar-rule"></div>
+      <div class="side-label">THE METHOD</div>
+      <div class="side-note"><b><i>01</i> Capture</b><span>Keep the client's words intact.</span></div>
+      <div class="side-note"><b><i>02</i> Resolve</b><span>Match client replies and review conflicts.</span></div>
+      <div class="side-note"><b><i>03</i> Compare</b><span>Trace additions, removals and scope changes.</span></div>
+      <div class="side-note"><b><i>04</i> Verify</b><span>Connect confirmed scope to acceptance checks.</span></div>
+      <div class="sidebar-rule"></div>
+      <div class="side-label">SCOPE CONTROL</div>
+      <button class="nav-item module-nav" id="replyNav"><span>↳</span> Decision inbox</button>
+      <button class="nav-item module-nav" id="changeNav"><span>⤢</span> Change ledger</button>
+      <button class="nav-item module-nav" id="qaNav"><span>✓</span> Acceptance lab</button>
+      <div class="sidebar-bottom"><span class="status-dot"></span><div><b>Private by design</b><small>Analysis runs in this browser.</small></div></div>
+      <div class="side-edition">CODE STORM <span>·</span> ROUND 02</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumbs"><span class="crumb-muted">SCOPE CONTROL ROOM</span><span class="crumb-slash">/</span><b>Untitled project</b></div>
+        <div class="top-right"><span class="secure"><i></i> Local engine active</span><span class="avatar">CS</span></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> A BETTER STARTING POINT FOR EVERY PROJECT</div>
+          <h1>Less assumption.<br/><em>More definition.</em></h1>
+          <p>Good projects begin with better questions. Drop in the rough request. We'll map what was actually said, what needs interpretation, and what must be decided before anyone starts building.</p>
+          <div class="hero-meta"><span class="hero-index">BR / 001</span><span class="hero-meta-line"></span><span>SCOPE CONTROL WORKSPACE</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sheet sheet-back"><span>OPEN QUESTIONS</span><i>?</i><i>?</i><i>?</i></div>
+          <div class="art-sheet sheet-front"><span>PROJECT SCOPE</span><div class="art-line long"></div><div class="art-line"></div><div class="art-highlight"></div><div class="art-line short"></div><div class="art-stamp">EVIDENCE<br/>FIRST</div></div>
+          <div class="art-orbit"></div><span class="art-star">✳</span>
+        </div>
+      </section>
+
+      <div class="workflow-strip" aria-label="Workflow steps">
+        <div class="workflow-step active"><span>01</span><b>Capture</b></div>
+        <div class="workflow-connector"></div>
+        <div class="workflow-step"><span>02</span><b>Resolve</b></div>
+        <div class="workflow-connector"></div>
+        <div class="workflow-step"><span>03</span><b>Compare</b></div>
+        <div class="workflow-connector"></div>
+        <div class="workflow-step"><span>04</span><b>Verify</b></div>
+        <div class="workflow-note">SOURCE → DECISION → TEST</div>
+      </div>
+
+      <section class="workspace-grid">
+        <div class="left-column">
+          <section class="panel input-panel" id="inputPanel">
+            <div class="panel-head"><div><div class="step">FIELD NOTE 01 <span>· INPUT</span></div><h2>Start with the raw request.</h2><p>Paste the client's exact words. Don't clean them up first — the ambiguity is useful evidence.</p></div><span class="step-icon">↘</span></div>
+            <div class="input-label-row"><label class="field-label" for="requestInput">CLIENT'S ORIGINAL WORDING <span>REQUIRED</span></label><span class="input-private"><i></i> PRIVATE SESSION</span></div>
+            <textarea id="requestInput" maxlength="12000" placeholder="Example: We need a simple website for our new clinic. Patients should be able to book appointments. Make it modern and launch as soon as possible..."></textarea>
+            <div class="input-meta"><span id="charCount">0 / 12,000 characters</span><button class="text-button" id="clearBtn">Clear draft <span>×</span></button></div>
+            <div class="samples"><span class="sample-heading">START FROM A SCENARIO</span><button class="sample-chip" data-sample="website">01 / Website</button><button class="sample-chip" data-sample="mobile">02 / Mobile app</button><button class="sample-chip" data-sample="ecommerce">03 / Commerce</button><button class="sample-chip" data-sample="clinic">04 / Clinic</button></div>
+            <div class="analyze-row"><div class="privacy-note"><span>●</span> Nothing is treated as approved scope automatically.</div><button class="primary-button" id="analyzeBtn">Map this request <span>↗</span></button></div>
+            <div class="error-message" id="errorMessage" role="alert"></div>
+          </section>
+
+          <section class="results hidden" id="resultsSection">
+            <div class="results-heading"><div><div class="step">FIELD NOTE 02 <span>· ANALYSIS</span></div><h2>The scope, under the lens.</h2><p>Review every classification against the client's original wording.</p></div><button class="secondary-button" id="reanalyzeBtn">↻ Re-run analysis</button></div>
+            <div class="summary-grid">
+              <div class="summary-card confirmed"><span class="summary-icon">✓</span><div><strong id="confirmedCount">0</strong><small>Evidence-backed</small></div></div>
+              <div class="summary-card unclear"><span class="summary-icon">?</span><div><strong id="unclearCount">0</strong><small>Needs interpretation</small></div></div>
+              <div class="summary-card missing"><span class="summary-icon">＋</span><div><strong id="missingCount">0</strong><small>Open decisions</small></div></div>
+              <div class="summary-card readiness"><span class="summary-icon">◒</span><div><strong id="readinessValue">—</strong><small>Resolved coverage</small></div></div>
+            </div>
+            <div class="panel evidence-panel">
+              <div class="section-title-row"><div><div class="micro-label">TRACE / 01</div><h3>Evidence register</h3><p>Each scope item should point back to the words that support it.</p></div><span class="mini-tag">SOURCE-LINKED</span></div>
+              <div class="legend"><span class="legend-item"><i class="dot green"></i> Confirmed</span><span class="legend-item"><i class="dot amber"></i> Unclear</span><span class="legend-item"><i class="dot red"></i> Missing</span></div>
+              <div id="requirementList" class="requirement-list"></div>
+              <div class="evidence-footnote"><span>↳</span> Quotes are extracted from the submitted request. Review each status before treating it as agreed.</div>
+            </div>
+            <div class="two-column">
+              <section class="panel compact-panel"><div class="section-title-row"><div><div class="micro-label">TRACE / 02</div><h3>Work to deliver</h3><p>A practical checklist, not an invented commitment.</p></div><span class="count-pill" id="deliverableCount">0</span></div><div id="deliverableList" class="checklist"></div><button class="add-inline" id="addDeliverableBtn">＋ Add a deliverable</button></section>
+              <section class="panel compact-panel"><div class="section-title-row"><div><div class="micro-label">TRACE / 03</div><h3>Ask before build</h3><p>Resolve the highest-impact unknowns first.</p></div><span class="count-pill" id="questionCount">0</span></div><div id="questionList" class="question-list"></div><button class="add-inline" id="copyQuestionsBtn">↗ Copy client questions</button></section>
+            </div>
+            <section class="panel brief-panel"><div class="section-title-row"><div><div class="step">FIELD NOTE 03 <span>· OUTPUT</span></div><h3>Shape the working brief.</h3><p>Confirmed details are separated from decisions still waiting on the client.</p></div><span class="mini-tag approval-tag">HUMAN REVIEW</span></div><label class="field-label" for="briefOutput">EDITABLE PROJECT BRIEF</label><textarea id="briefOutput" class="brief-output" spellcheck="true"></textarea><div class="brief-actions"><span class="edit-hint">✎ Edit freely. The draft is not approved until a person confirms it.</span><div><button class="secondary-button" id="copyBriefBtn">Copy brief ↗</button><button class="primary-button small-primary" id="downloadBriefBtn">Export .txt ↓</button></div></div><div class="copy-status" id="copyStatus" aria-live="polite"></div></section>
+
+            <section class="scope-chain panel">
+              <div class="step">THE COMMITMENT CHAIN <span>· TRACEABILITY</span></div>
+              <h3>From what was said to what can be tested.</h3>
+              <div class="chain-grid">
+                <div><span>01 / SOURCE</span><b>Original request</b><small>Quoted evidence</small></div>
+                <i>→</i>
+                <div><span>02 / DECISION</span><b>Client reply</b><small>Human-confirmed answer</small></div>
+                <i>→</i>
+                <div><span>03 / CHANGE</span><b>Scope version</b><small>Added · removed · changed</small></div>
+                <i>→</i>
+                <div><span>04 / PROOF</span><b>Acceptance check</b><small>Requirement-linked QA</small></div>
+              </div>
+              <p class="chain-caption">This is the CODE STORM review path: each decision keeps its source, revision and verification context.</p>
+            </section>
+
+            <section class="module-section" id="replyModule">
+              <div class="module-heading"><div><div class="step">01 / ROUND 1 IMPROVEMENT <span>· CLIENT REPLY LOOP</span></div><h2>Resolve what the client actually answered.</h2><p>Paste a reply from the client. BriefReady proposes which open decision it answers, flags potential conflicts and waits for a human confirmation.</p></div><span class="module-index">A</span></div>
+              <div class="module-panel panel">
+                <div class="module-input-head"><label class="field-label" for="replyText">CLIENT REPLY / MESSAGE</label><span class="input-private"><i></i> SOURCE PRESERVED</span></div>
+                <textarea id="replyText" class="module-textarea" rows="4" placeholder="Example: The first release should be a responsive website only. We do not need a native Android app. The launch target is 30 March 2027."></textarea>
+                <div class="module-toolbar"><label class="field-label" for="replyGapSelect">MAP TO DECISION</label><select id="replyGapSelect"><option value="auto">Auto-map from reply wording</option></select><button class="primary-button small-primary" id="mapReplyBtn">Map client reply ↗</button><button class="secondary-button" id="clearReplyBtn">Clear input</button></div>
+                <div id="replyResultList" class="module-result-list"><p class="empty-state">Analyse a request first, then paste a client reply.</p></div>
+              </div>
+            </section>
+
+            <section class="module-section" id="changeModule">
+              <div class="module-heading"><div><div class="step">02 / ROUND 1 IMPROVEMENT <span>· SCOPE VERSION DIFF</span></div><h2>See exactly what changed in the scope.</h2><p>Save a baseline, paste the revised full request, and inspect added, removed or modified statements plus their likely impact areas.</p></div><span class="module-index">B</span></div>
+              <div class="module-panel panel">
+                <div class="baseline-row"><div><span class="micro-label">CURRENT BASELINE</span><b id="baselineStatus">No baseline saved yet.</b></div><button class="secondary-button" id="saveBaselineBtn">Save current as baseline</button></div>
+                <label class="field-label" for="revisionInput">REVISED REQUEST / UPDATED SCOPE</label>
+                <textarea id="revisionInput" class="module-textarea" rows="5" placeholder="Paste the complete revised request or updated scope here."></textarea>
+                <div class="module-toolbar"><span class="edit-hint">Comparison accounts for sentence splits and related wording. Review every suggested impact before accepting a change.</span><div><button class="primary-button small-primary" id="compareVersionsBtn">Compare versions ↗</button><button class="secondary-button" id="promoteRevisionBtn">Use revision as new baseline</button></div></div>
+                <div id="changeSummary" class="diff-summary"></div>
+                <div id="changeList" class="module-result-list"><p class="empty-state">Save a baseline and paste a revised scope to begin comparison.</p></div>
+              </div>
+            </section>
+
+            <section class="module-section" id="qaModule">
+              <div class="module-heading"><div><div class="step">03 / ROUND 1 IMPROVEMENT <span>· ACCEPTANCE CRITERIA & QA PACK</span></div><h2>Turn confirmed scope into verifiable checks.</h2><p>Suggested checks are generated only from confirmed requirements. Each check retains its source evidence; unclear and missing items remain TBD.</p></div><span class="module-index">C</span></div>
+              <div class="module-panel panel">
+                <div class="module-toolbar qa-toolbar"><div><span class="count-pill" id="qaCount">0</span><span class="edit-hint"> source-linked checks</span></div><div><button class="primary-button small-primary" id="generateQaBtn">Generate QA pack ↗</button><button class="secondary-button" id="exportQaBtn">Export QA .txt ↓</button></div></div>
+                <div id="acceptanceList" class="qa-grid"><p class="empty-state">Generate checks after reviewing and confirming requirements.</p></div>
+              </div>
+            </section>
+          </section>
+        </div>
+
+        <aside class="right-column">
+          <div class="right-kicker">THE BRIEFREADY PRINCIPLE <span>—</span></div>
+          <div class="insight-card evidence-insight"><div class="insight-top"><span class="insight-icon">01</span><span>EVIDENCE BEFORE OPINION</span></div><h3>Show me<br/>the source.</h3><p>Every confirmed or unclear item should be traceable to the client's own words.</p><div class="quote-demo"><span>“</span> Make it <mark>modern</mark> and launch quickly.<b>UNCLEAR</b></div></div>
+          <div class="insight-card human-insight"><div class="insight-top"><span class="insight-icon">02</span><span>PEOPLE MAKE THE CALL</span></div><h3>BriefReady proposes.<br/>You approve.</h3><p>Suggestions stay editable. Missing information stays visible until someone answers it.</p><div class="human-rule"><span>✳</span> NO SILENT ASSUMPTIONS</div></div>
+          <div class="readiness-card"><div class="readiness-ring"><span id="sideReadiness">—</span></div><div><b>Resolved coverage</b><p id="readinessMessage">Share of identified items that are explicit or client-confirmed. This is not an approval score.</p></div></div>
+          <div class="guardrail-card"><span>↳</span><div><b>What this tool won't do</b><p>It won't turn an unanswered question into a client-approved requirement.</p></div></div>
+          <div class="right-footer"><span class="status-dot"></span> Built for clearer project starts.</div>
+        </aside>
+      </section>
+      <footer class="footer"><span>BRIEFREADY <b>/</b> SCOPE CONTROL ROOM</span><span>CODE STORM · ROUND 02 · SOURCE → DECISION → TEST</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

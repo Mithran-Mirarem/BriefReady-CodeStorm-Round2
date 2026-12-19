@@ -1,5 +1,4 @@
-@'
-.env
+﻿.env
 .env.*
 !.env.example
 
@@ -13,6 +12,7 @@ __pycache__/
 
 *.log
 TEST_RUN_LOG.txt
+TEST_RUN_LOG_ROUND2.txt
+
 .DS_Store
 Thumbs.db
-'@ | Set-Content -Encoding utf8 .gitignore

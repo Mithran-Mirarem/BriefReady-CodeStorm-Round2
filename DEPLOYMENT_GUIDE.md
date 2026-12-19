@@ -1,42 +1,25 @@
-# Publish BriefReady for judges (GitHub Pages)
+# Deploy BriefReady on Render
 
-This guide publishes the same static app contained in this folder. It does not require a backend, API key, build command or plugin.
+BriefReady is a static HTML/CSS/JavaScript app. No build step, backend or environment variables are required.
 
-## A. Create the public source repository
+## Render configuration
 
-1. Sign in to GitHub using the team's account.
-2. Create a new repository, for example `briefready-codestorm`.
-3. Set repository visibility to **Public**.
-4. Upload these application files to the repository root:
-   - `index.html`
-   - `styles.css`
-   - `app.js`
-5. Also upload `README.md`, `TEST_PLAN.md`, `ROUND2_SUBMISSION_NOTES.md`, `PROJECT_DISTINCTION.md`, `CHANGELOG_ROUND2_UI.md`, `smoke_test.js`, `feature_test.js` and this guide.
-6. Commit the files to the `main` branch.
-7. Copy the repository's public URL for the Round 2 form.
+- Service type: Static Site
+- Repository: `Mithran-Mirarem/BriefReady-CodeStorm-Round2`
+- Branch: `main`
+- Root directory: blank
+- Build command: blank (or `echo "No build step required"` if the dashboard requires a command)
+- Publish directory: `.`
+- Environment variables: none
 
-## B. Enable the public product website
+## Release steps
 
-1. Open the repository's **Settings**.
-2. Open **Pages** in the left navigation.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`; save.
-5. Wait for GitHub Pages to finish publishing. The product URL is normally:
+1. Run `RUN_TESTS.bat` locally (or the five Node commands in README).
+2. Review the changed files and commit the Round 3 source and documentation.
+3. Push to the connected branch.
+4. Open the Render service and wait for a successful deploy of the new commit.
+5. Open https://briefready-codestorm-round2.onrender.com in a private/incognito window.
+6. Complete the relevant scenarios in `ROUND3_TEST_PLAN.md`.
+7. Record the exact deployed commit hash and test evidence in the final report.
 
-   `https://YOUR-GITHUB-USERNAME.github.io/briefready-codestorm/`
-
-6. Open the generated URL. Do not guess or submit the URL until GitHub Pages shows it as published.
-
-## C. Judge-access verification
-
-1. Open a private/incognito browser window where you are not signed in to GitHub.
-2. Paste the public Pages URL. Confirm the app loads without authentication.
-3. Run a sample request and verify the results, evidence, missing decisions, checklist, editable brief and export.
-4. Copy the final product URL and repository URL into the Round 2 submission form.
-
-## D. Keep the two links distinct
-
-- **Working project link:** the published GitHub Pages website.
-- **Source-code repository link:** the public GitHub repository.
-
-Do not paste the repository URL into the working-project field. Do not submit a localhost address. The source repository alone is not the product.
+Do not submit the old live URL as proof that the new code is deployed until Render's latest deploy shows the Round 3 commit and the public page reflects V10.2.

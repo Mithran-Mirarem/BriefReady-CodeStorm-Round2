@@ -1,159 +1,131 @@
-# BriefReady — Scope Control Room (V9.1 Round 2 Manual Verification Build)
+# BriefReady — Scope Control Room (CODE STORM Round 3)
 
-**CODE STORM | CodeEncoders India 2026 | Round 2**
+**Release:** V10.2 Round 3 quality, typography and output-consistency release  
+**Team:** CODE STORM  
+**Live service:** https://briefready-codestorm-round2.onrender.com  
+**Source repository:** https://github.com/Mithran-Mirarem/BriefReady-CodeStorm-Round2
 
-BriefReady converts one pasted client request into an editable project brief. It preserves the original wording, extracts explicit requirements, separates Confirmed / Unclear / Missing information, quotes exact source spans, creates a domain-aware deliverables checklist, and generates prioritised client questions.
+BriefReady turns an informal client request into an evidence-linked working scope. It preserves the original wording, separates Confirmed / Unclear / Missing items, identifies gaps, and produces an editable brief. Its three committed improvement workbenches let a reviewer resolve client replies, compare scope versions and create traceable QA scenarios.
 
-The product's additional workflow is:
+> This is a browser-local, deterministic rules application. It does not call a hosted LLM, external analysis API or database. Human review is required for every proposed interpretation, scope change and acceptance check.
 
-`Original request evidence → client reply decision → scope version change → requirement-linked acceptance check`
+## Main workflow
 
-## Run locally (Windows)
+1. Paste a client request or select one of the four sample scenarios.
+2. Select **Map this request** and review exact source evidence, classifications, open decisions, questions and deliverables.
+3. In **Decision inbox**, paste a multi-part client reply. BriefReady separates answer statements, proposes mappings, and allows manual mapping when needed. Obvious gibberish and opaque tokens are blocked before mapping, manual mapping and confirmation. Conflicts require a written human review note before confirmation. Replaced and rejected decisions are retained in a tab-session audit trail.
+4. In **Change ledger**, compare the current baseline with a revised request. The matcher uses exact sentences, sentence resegmentation and controlled synonym-normalised lexical overlap. Short, gibberish or low-information revisions are blocked before a misleading diff is created. Each valid changed item displays its matching explanation and suggested impacts.
+5. In **Acceptance lab**, generate positive, negative and edge-case scenarios for every confirmed functional requirement. Scenarios retain the source requirement and evidence. Reviewers can edit scenarios, record test outcomes and export the QA pack.
+6. Edit, copy or export the project brief.
 
-1. Extract the ZIP.
-2. Open the `codestorm_briefready_round2` folder.
+## Round 3 improvements delivered in this build
+
+### 1. Client Reply Loop & Conflict Resolver
+
+- Splits common multi-part replies into separate reviewable statements (sentences, semicolon-separated answers, bullet items and recognised comma-led decision clauses).
+- Expands conservative decision phrase matching for platform, access, target users, content ownership, integrations, deadline and budget.
+- Provides an item-level manual mapping control for unclear statements, after a readable-input check. Obvious gibberish / opaque tokens cannot be mapped or confirmed.
+- Retains the complete pasted reply and a batch identifier with each proposal.
+- Blocks selected conflicts until the reviewer records a clarification note of at least eight characters.
+- Stores confirmed, replaced and rejected review events in a decision audit history; previous confirmed values are preserved when a decision is updated.
+- Ignores duplicate mapping actions and prevents duplicate confirmation history entries.
+
+### 2. Scope Version Diff & Change Impact
+
+- Retains exact sentence and resegmentation matching.
+- Adds controlled synonym normalisation for common scope concepts (for example, appointment / booking, schedule / booking, web application / website, administrator / admin and authentication / login).
+- Uses weighted lexical overlap for related statements and labels modified matches with the matching method, similarity and human-review explanation.
+- Preserves added / removed / modified classification, impact areas, related decision categories and suggested deliverable links.
+- Keeps the existing cross-domain comparison block and stale-revision promotion guard. Adds a revision-quality gate that blocks very short, one-token, gibberish or low-information text before a diff is computed.
+
+This is explainable lexical matching, not semantic AI. Suggested impacts remain subject to human review.
+
+### 3. Acceptance Criteria & QA Pack
+
+- Generates positive, negative and edge-case scenario suggestions for every confirmed functional requirement.
+- Every scenario keeps the source requirement ID, requirement text and exact supporting evidence.
+- Leaves Unclear and Missing requirements in the TBD area rather than converting them into approved checks.
+- Adds requirement-scenario coverage, executed / passed / failed / not-tested counts and pass rate for executed checks.
+- Preserves reviewer edits, review flags and test outcomes when the pack is regenerated or the active scope changes.
+- Updates coverage and execution metrics immediately when test results change.
+- Exports a single current QA snapshot from the same data structure used for the on-screen metrics, including per-scenario result states and notes.
+- Uses requirement-specific negative and edge-case suggestions for the supported sample domains instead of repeating one generic template for every item.
+
+Generated negative and edge cases are requirement-aware suggestions, not automatically executed tests. Reviewers must still adapt them to the client-approved scope and the actual application before recording a result.
+
+## Refresh and privacy behaviour
+
+The active draft, analysis, reply proposals, decision history, baseline, latest comparison and QA edits/results are stored in `sessionStorage` for the current browser tab. A normal refresh in that tab restores the workbench. During restore, unreadable prior reply proposals and invalid saved scope comparisons are quarantined / cleared so old malformed input cannot re-enter the active workbench. Valid user-edited brief text and QA results remain preserved. Session data is not sent to the hosting server and is normally cleared when the tab/session ends. If browser storage is disabled or unavailable, the app catches the error and continues without recovery. This is not cross-device or permanent project storage.
+
+## Run locally
+
+Requirements: Python 3 or another static HTTP server; a modern browser. Node.js is required only for automated tests.
+
+### Windows
+
+1. Extract the project ZIP.
+2. Open the `BriefReady` folder.
 3. Double-click `START_LOCAL.bat`.
-4. Keep the command window open and visit `http://localhost:8000`.
+4. Visit http://127.0.0.1:8000.
 
-Alternative: open a terminal in this folder and run:
+### Any platform
 
 ```bash
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit `http://localhost:8000`.
+Open http://127.0.0.1:8000. The preview server intentionally binds to loopback only.
 
-## Core workflow
+## Run automated tests
 
-1. Paste a client's request or load a sample.
-2. Select **Map this request**.
-3. Review the original request, evidence register and Confirmed / Unclear / Missing states.
-4. Review the domain-aware deliverables checklist and prioritised questions.
-5. Edit, copy or export the working brief.
-
-## Accuracy fixes in this update
-
-The supplied four exported briefs and screenshots revealed inaccurate quote windows, mixed vague/explicit clauses, missed user groups, irrelevant generic deliverables, duplicated timeline questions and weak acceptance-check mappings. The analysis engine was updated to:
-
-- keep each evidence value as an exact substring of the original request (no surrounding-window truncation);
-- normalize missing-decision labels into a consistent title field so the UI, questions and exported briefs never display `undefined`;
-- extract explicit requirements separately from vague terms in the same sentence;
-- treat `mobile friendly` as an explicit layout requirement while asking for supported screen sizes;
-- recognise named groups such as visitors, customers, college students, patients and receptionists;
-- distinguish a relative timeframe (for example, `in two months` or `before the next semester`) from an exact calendar deadline;
-- use request-domain-specific deliverables for consulting websites, mobile event apps, e-commerce and clinic booking;
-- avoid nested vague-term duplicates (for example, `soon` inside `as soon as possible`);
-- avoid duplicate website and content-admin deliverables; and
-- generate more specific acceptance checks for doctor directories, appointment booking, receptionist slot management, events, registration, profiles, notifications, commerce and content administration.
-
-See `ACCURACY_UPDATE.md`, `V7_CHANGELOG.md`, `V8_CHANGELOG.md`, `V9_CHANGELOG.md`, `V9_1_CHANGELOG.md`, and `TEST_RESULTS.md` for the accuracy audit, browser-finding corrections and test coverage.
-
-## Three Round 1 improvements — functional prototypes included
-
-### 1. Client Reply Loop & Conflict Resolver
-
-Paste a client response, map it to an open decision, inspect possible conflict warnings, and explicitly confirm or reject the proposed answer. A conflicting proposal cannot be confirmed until the reviewer records a client clarification/review note. The note is retained in the exported brief, and the original request evidence remains separate from the pasted reply.
-
-### 2. Scope Version Diff & Change Impact
-
-Save a baseline request, paste a revised full request, and compare versions. The tool identifies added, removed and likely modified scope statements and labels potential impact areas. Known cross-domain mismatches (for example, e-commerce → clinic) are blocked instead of being presented as false scope removals/additions. A reviewer can promote a valid same-domain revised request to the active baseline.
-
-### 3. Acceptance Criteria & QA Pack
-
-Generate suggested checks only from confirmed functional requirements. Client-confirmed scope exclusions supersede the affected original requirement in the active QA pack, while the original evidence and decision remain in the audit trail. Each check retains its source requirement and exact evidence phrase. Reviewers can edit the check, mark it reviewed and record Not tested / Passed / Failed. Unclear, missing, quality-only and timeline constraints remain outside the acceptance-check set or visibly unresolved. Export the QA pack as a text file.
-
-These remain bounded, deterministic prototypes. Their semantic coverage and impact accuracy need further testing before being represented as production-grade capabilities.
-
-## Tests
-
-Run all automated suites:
+With Node.js installed, run:
 
 ```bash
 node --check app.js
 node smoke_test.js
 node feature_test.js
 node quality_test.js
+node round3_feature_test.js
 ```
 
-Or double-click `RUN_TESTS.bat` on Windows if Node.js is installed.
+On Windows, double-click `RUN_TESTS.bat` to run the same sequence.
 
-The quality regression suite replays four representative request domains: consulting website, college event mobile app, clothing e-commerce and clinic booking. It checks evidence quote integrity, classification separation, target-user recognition, domain-specific role/content/integration questions, domain-specific deliverables, duplicate questions, relative deadlines and QA mappings. All 63 quality checks pass, including missing-decision title/output checks for each of the four supplied domains and V8 checks for requirement/context separation. The 34 feature checks cover conflict clarification, client-confirmed payment exclusions, cross-domain scope-diff protection, QA TBD reconciliation, QA refresh after manual status changes and stale-comparison promotion protection. Total automated coverage is 100/100. A further 19/19 headless Chromium interaction checks pass for status-driven QA refresh, payment conflict confirmation and audit retention, resolved TBD cleanup, fresh/stale revision promotion, cross-domain protection and 390px layout overflow. The dashboard summary reports a transparent Resolved coverage percentage: explicitly stated plus client-confirmed items divided by all currently detected items. It is not a scope-approval score.
+- Round 2 core smoke tests: 3
+- Round 2 feature regression tests: 34
+- Round 2 domain/accuracy regression tests: 63
+- Round 3 feature tests: 25
+- **Total: 125 automated checks; the latest local run passed all 125.**
 
-Automated logic tests do not replace manual browser testing or testing of the final public deployment.
+The previous V9.1 19/19 headless Chromium interaction result applies to the earlier Round 2 build, not automatically to this Round 3 update. A Chromium acceptance run was attempted in the authoring container, but navigation was blocked with `ERR_BLOCKED_BY_ADMINISTRATOR`. No Round 3 browser-interaction pass count is claimed. The team must complete the manual browser and deployed-URL acceptance checks listed in `ROUND3_TEST_PLAN.md` before claiming public end-to-end browser testing passed.
 
-## Technical implementation
+## Architecture and implementation
 
-- HTML5, CSS3 and vanilla JavaScript
-- No backend or external API required
-- No external AI model, API, analytics service or remote font is called in this build
-- Browser-local deterministic rules for requirement extraction, vague-term analysis, selected contradiction checks, reply mapping, scope text comparison and QA suggestions
-- The local preview server binds to `127.0.0.1` so it is not intentionally exposed to other devices on the local network
-- No account, database or persistent project history
+- `index.html` — accessible page structure and the four-stage workbench.
+- `styles.css` — responsive interface and component presentation.
+- `app.js` — deterministic request analysis, reply mapping and readable-input gating, conflict controls, scope comparison and revision-quality checks, QA scenario generation, export and session recovery.
+- `smoke_test.js`, `feature_test.js`, `quality_test.js` — retained Round 2 regression suites.
+- `round3_feature_test.js` — Round 3 unit-style regression coverage for the three improvements.
+- `sample_outputs/` — representative sample briefs from the earlier baseline. Regenerate from the current build before using as final output examples.
+
+No backend, database, hosted model, external API key or third-party runtime service is required. Render serves the static files; all project analysis is executed in the user's browser.
 
 ## Known limitations
 
-- Rule-based extraction can miss paraphrases and unusual sentence structures; it is not a general language-understanding model.
-- Contradiction detection covers selected patterns only.
-- Relative-date interpretation does not calculate an actual date without a reference date supplied by the client.
-- Scope diff uses sentence matching and lexical similarity; impact areas are suggestions requiring human review.
-- Acceptance criteria are proposed checks, not client-approved commitments.
-- Session data is not saved across reloads.
-- Clipboard permissions, responsive behaviour and final public-link access must be tested in the target browser and an incognito window.
+- Requirement extraction, answer mapping, conflict detection, synonym matching and impact inference are bounded deterministic rules; they can miss paraphrases and unusual phrasing.
+- Decision mapping is a proposal, not proof of client intent. Reviewers must verify every mapping. Selected conflict patterns are not exhaustive. Readability checks block obvious opaque or malformed input but do not prove a client reply is truthful or semantically correct.
+- Scope similarity is lexical with controlled aliases, not semantic language understanding. Similarity is explanatory evidence for a human, not a correctness guarantee.
+- Change impact labels are suggestions derived from detected terms. They do not calculate cost, effort, schedule dependencies or verified downstream consequences.
+- Negative and edge QA scenarios are templates that require adaptation to the agreed feature and actual application. Generated scenarios are not automatically executed.
+- The app does not provide multi-user collaboration, permanent storage, cross-device sync, email sending or an LLM.
+- Browser clipboard permissions vary. Use the built-in export fallback where copying is unavailable.
+- Public deployment must be rechecked after pushing the Round 3 commit to GitHub; the Render URL above is the existing Round 2 service address and changes are not live until Render completes the next deployment.
 
-## Project distinction and disclosure
+## Contributions and disclosure
 
-See `PROJECT_DISTINCTION.md`. The core request-to-brief problem overlaps with the earlier BriefMind entry because the assigned challenge is similar. This CodeEncoders implementation uses a separate source package and emphasizes client reply resolution, scope version comparison and requirement-linked acceptance testing. The underlying problem is not claimed as novel. ChatGPT assistance used in planning, code and documentation must be disclosed accurately.
+The Round 1 planned contribution allocation was V P Mithramoorthy 40%, Dinesh S 30% and Jaiaditya V 30%. The final submission must report each member's actual work, commits, tests and demonstration responsibilities; planned percentages are not proof of completed contributions.
 
-## Team ownership plan
+ChatGPT assistance was used for implementation refinement, test design and documentation. The team is responsible for reviewing, understanding, testing and accurately disclosing the final source. No claim of a hosted generative-AI integration is made.
 
-- V P Mithramoorthy — 40% planned: product architecture, core analysis, reply/conflict logic, version comparison and integration.
-- Dinesh S — 30% planned: Scope Control Room interface, interaction design, module UX and responsive checks.
-- Jaiaditya V — 30% planned: QA pack validation, automated tests, regression checks, export testing and reliability documentation.
+## Repository contents
 
-These are planned shares, not proof of completed individual work. Reconcile them with actual member contributions and repository history before submission.
-
-## V6 correction
-
-V5 screenshots exposed a field-name mismatch: missing-decision prompts stored the display name as `label`, while UI and export code expected `title`. V6 normalizes this field and adds regression checks for the missing-decision cards, question source labels and exported brief. The four `sample_outputs/` files are representative example outputs; regenerate them from the current source before relying on them as current examples.
-
-
-## V7 fixes from browser acceptance
-V7 fixes reply line-break fragmentation, conservative client-reply mapping, plural payment-conflict detection, and scope-diff handling for sentence splits and paraphrases. See `V7_CHANGELOG.md`. Run `RUN_TESTS.bat` to execute the regression suites.
-
-
-## Previous V7 browser-finding corrections (retained in V8)
-
-The V7 update addressed the defects found during the participant's V6 browser review:
-
-- A line break inside a pasted client reply is treated as ordinary whitespace, so a wrapped sentence is not split into misleading fragments.
-- Automatic reply mapping requires decision-answer wording or a concrete answer; a generic restatement such as "Build a clinic website" is not auto-confirmed as a platform decision.
-- Plural payment negation such as "Online payments are not required" is recognised and checked against the original payment scope.
-- Unmapped statements are labelled `NEEDS MAPPING`; they are not incorrectly labelled as conflicts.
-- Reply proposals remain unconfirmed until a human explicitly confirms them.
-- Scope comparison recognises sentence reflow and related paraphrases, reducing false additions/removals while preserving genuine changes such as SMS confirmation.
-
-## Verification boundary
-
-Historical V7 baseline: the V7 source passed JavaScript syntax validation, 3 core smoke tests, 22 feature/regression tests and 60 domain-quality tests (85 automated checks total). The current V9 package has expanded coverage; see `TEST_RESULTS.md` for its 95-test result.
-
-A full browser-driven interaction run and public deployment check were not completed in this environment. Before calling the product production-ready, follow `TEST_PLAN.md` in a normal desktop and mobile browser, test clipboard/download behaviour, and verify the public product URL and source repository in a signed-out browser.
-
-This is a completed, self-contained local prototype package—not a hosted service. It has no server-side database, login system, cloud sync or external LLM integration. Browser-local state is not persistent across reloads. Do not describe these capabilities as implemented.
-
-
-## V8 scope-classification correction
-V7 exported named user groups and relative delivery constraints under `CONFIRMED REQUIREMENTS`. V8 corrects that semantic labelling without discarding source evidence:
-- Functional capabilities remain under `CONFIRMED FUNCTIONAL REQUIREMENTS`.
-- Explicit actors/user groups and relative timeframes are listed separately under `CONFIRMED CONTEXT & CONSTRAINTS`.
-- Context and constraints continue to count as explicitly stated scope evidence, but they are excluded from functional acceptance-test generation.
-- QA pack items remain limited to confirmed functional requirements.
-
-The exported brief now makes this distinction explicit for clinic, commerce, campus and consulting samples.
-
-## V9.1 final verification corrections
-
-V9.1 additionally fixes resolved decisions appearing in the QA TBD list, refreshes an existing QA pack when a requirement is manually changed to Unclear / Needs decision, and blocks promoting a revision that was edited after its last comparison. The local preview server binds to `127.0.0.1`; the remote Google Fonts import was removed; and the interface no longer describes its deterministic rule engine as AI. See `V9_1_CHANGELOG.md`.
-
-## V9 final corrections
-
-V9 addresses participant V8 screenshots: conflict review now requires a written client clarification; confirmed scope exclusions reconcile the active brief, deliverables and QA pack while retaining an audit trail; and known cross-domain scope comparisons are blocked. See `V9_CHANGELOG.md`, `V9_1_CHANGELOG.md`, `BROWSER_INTERACTION_RESULTS.md` and `FINAL_VERIFICATION.md`.
+See `ARCHITECTURE.md`, `ROUND3_CHANGELOG.md`, `ROUND3_TEST_PLAN.md`, `ROUND3_TEST_RESULTS.md`, `ROUND3_ROADMAP.md`, `ROUND3_SUBMISSION_CONTENTS.md` and `DEPLOYMENT_GUIDE.md` for supporting technical, release and form-ready details. The final product report is provided as `CODE_STORM_BriefReady_Round3_Final_Product_Report.pdf` with an editable DOCX source.

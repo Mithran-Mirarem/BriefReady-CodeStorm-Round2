@@ -80,3 +80,76 @@
 .requirement-card.superseded{border-left:3px solid #c96a4b;}
 .diff-domain-warning{padding:16px;border:1px solid #e9b8a8;border-radius:10px;background:#fff7f3;color:#87412e;}
 .diff-domain-warning p{margin:8px 0;}
+
+
+/* Round 3: decision audit trail, manual mapping and QA coverage */
+.manual-map-row{display:grid;grid-template-columns:1fr minmax(190px,1.2fr) auto;align-items:center;gap:8px;margin:10px 0;padding:9px;border:1px dashed #d7d8c9;border-radius:4px;background:#f8f8f0}
+.manual-map-row .field-label{margin:0}
+.manual-map-row select{min-width:0;width:100%;border:1px solid #d8d9c9;border-radius:4px;background:#fffefa;padding:8px;color:#535747;font:9px var(--mono)}
+.decision-history{margin-top:15px;padding:12px;border:1px solid #dfe1d3;border-radius:5px;background:#f7f8ef}
+.history-row{padding:10px 0;border-bottom:1px solid #e3e5d9}
+.history-row:last-child{border-bottom:0}
+.history-row b{font:9px var(--mono);color:#4f5f34}
+.history-row p{margin:5px 0;font-size:10px;line-height:1.55;color:#4c5144;overflow-wrap:anywhere}
+.history-row small{display:block;color:#878b7b;font:8px var(--mono);margin-top:4px;overflow-wrap:anywhere}
+.qa-summary{margin-top:12px;padding:13px;border:1px solid #dedfd3;border-radius:5px;background:#f8f8f1}
+.qa-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qa-metric{padding:9px;background:#fffefa;border:1px solid #e6e7dc;border-radius:4px;min-width:0}
+.qa-metric b{display:block;font:600 18px var(--display);color:#4f6138}
+.qa-metric span{display:block;margin-top:3px;font:7px var(--mono);letter-spacing:.4px;color:#848978;overflow-wrap:anywhere}
+.qa-coverage-track{height:7px;margin-top:11px;background:#e3e5d8;border-radius:99px;overflow:hidden}
+.qa-coverage-track span{display:block;height:100%;background:#82935a;border-radius:99px;transition:width .2s ease}
+.qa-card .mapping-note{font-size:9px;line-height:1.55}
+@media(max-width:640px){.manual-map-row{grid-template-columns:1fr}.qa-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* V10.2 HUMAN-READABLE TYPE PASS
+   Preserve the original Scope Control Room layout, spacing system and colour palette.
+   Prefer native system fonts so the interface stays consistent without remote font requests. */
+:root{
+  --sans: Inter, Aptos, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: "Aptos Display", "Segoe UI Variable Display", Inter, "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+body{font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.brand{letter-spacing:-.7px;font-size:20px}
+.hero h1{letter-spacing:-2.8px;line-height:1.02}
+.hero p{font-size:14px;line-height:1.75}
+.panel h2,.results-heading h2,.module-heading h2,.scope-chain h3{letter-spacing:-.45px}
+.nav-item{font-size:13px;font-weight:650}
+.side-note b{font-size:13px}
+.side-note span{font-size:11px;line-height:1.55}
+.sidebar-bottom b{font-size:12px}
+.sidebar-bottom small{font-size:10px}
+.panel-head p,.results-heading p,.section-title-row p,.module-heading p{font-size:12px;line-height:1.65}
+.field-label,.micro-label,.side-label,.right-kicker{font-size:9px;letter-spacing:.75px}
+.input-panel textarea{font:14px/1.7 var(--sans)}
+.module-textarea{font:12px/1.65 var(--sans)}
+.brief-output{font:12px/1.7 var(--sans);letter-spacing:0}
+.question-item p,.check-row,.req-evidence,.change-card p,.history-row p{font-size:11px;line-height:1.65}
+.question-item b,.req-category,.evidence-footnote,.legend-item{font-size:9px;letter-spacing:.45px}
+.req-name{font-size:12px}
+.status-pill,.mini-tag{font-size:9px;letter-spacing:.2px}
+.secondary-button,.primary-button,.text-button,.sample-chip{font-family:var(--sans);font-size:11px;letter-spacing:0;font-weight:600}
+.privacy-note,.input-meta,.hero-meta,.secure,.breadcrumbs,.workflow-note{font-family:var(--mono);font-size:9px}
+.module-panel{font-size:13px}
+.decision-card blockquote,.qa-card blockquote{font:11px/1.6 var(--sans)}
+.conflict-note,.success-note,.mapping-note{font-size:11px;line-height:1.6}
+.baseline-row b{font:600 11px var(--sans)}
+.diff-stat span,.change-card p b,.change-link b{font:600 9px var(--sans);letter-spacing:.25px}
+.change-card p{font-size:11px;line-height:1.65}
+.change-card small,.history-row small{font:10px/1.55 var(--sans)}
+.qa-card> b{font-size:12px;line-height:1.55}
+.qa-card textarea,.qa-notes{font:11px/1.6 var(--sans)}
+.qa-metric span,.tbd-block>b,.tbd-row span:last-child{font:600 9px var(--sans);letter-spacing:.25px}
+.tbd-block>p,.tbd-row,.empty-state{font-size:11px;line-height:1.6}
+button,select,textarea,input{font-family:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime-deep);outline-offset:2px}
+@media(max-width:580px){
+  .hero h1{letter-spacing:-1.8px}
+  .hero p{font-size:13px}
+  .module-heading p{font-size:11px}
+  .module-textarea{font-size:12px}
+  .brief-output{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

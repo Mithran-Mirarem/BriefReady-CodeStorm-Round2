@@ -1,13 +1,16 @@
-# BriefReady — CODE STORM Round 2 release manifest
+# BriefReady — CODE STORM Round 3 Release Manifest
 
-- Release: V9.1 Round 2 — participant manual verification build
-- App: static HTML/CSS/vanilla JavaScript, browser-local
-- Start: `START_LOCAL.bat` (Windows) or `python -m http.server 8000 --bind 127.0.0.1`
-- Automated checks: 100/100 passed (3 smoke + 34 feature + 63 quality)
-- Static HTML audit: 51 unique IDs; all local asset references present; no third-party runtime asset requests; local HTTP root returned 200 OK
-- Sample outputs: four regenerated domain-specific project briefs; no `undefined` placeholders
-- Important V9 fixes: conflict clarification note gate; client-confirmed scope exclusion reconciliation; cross-domain comparison guard. V9.1 fixes: remove resolved decisions from QA TBD; refresh QA after manual status changes; invalidate stale scope comparisons; loopback-only preview server; remove remote font dependency; correct non-AI product wording
-- Manual acceptance: required on participant's Windows browser; not claimed complete by this package
-- Public deployment / GitHub push: not performed
+- Release: V10.2 Round 3 quality, typography and output-consistency release
+- Product: BriefReady / Scope Control Room
+- Architecture: static HTML, CSS and vanilla JavaScript; analysis runs in the browser
+- Deployment target: existing Render Static Site service, publish directory `.`
+- Round 3 commitments: Client Reply Loop & Conflict Resolver; Scope Version Diff & Change Impact; Acceptance Criteria & QA Pack
+- Quality additions: requirement-aware negative/edge QA suggestions, single-source QA export snapshot, persistence of reviewer actions, native system typography refinement
+- Automated checks: 125/125 pass (3 smoke + 34 Round 2 feature + 63 quality + 25 Round 3)
+- Browser interaction: not verified in the authoring environment (`ERR_BLOCKED_BY_ADMINISTRATOR`); participant manual browser acceptance remains required
+- External runtime services: none required by app logic; Render serves static files only
+- AI/LLM APIs: none
+- Database: none
+- Persistence: tab-scoped sessionStorage only
 
-See `FINAL_VERIFICATION.md`, `TEST_PLAN.md`, `V9_1_CHANGELOG.md`, `BROWSER_INTERACTION_RESULTS.md`, and `GITHUB_PUSH_AFTER_VERIFICATION.md`.
+See `README.md`, `ARCHITECTURE.md`, `ROUND3_CHANGELOG.md`, `ROUND3_TEST_PLAN.md`, `ROUND3_TEST_RESULTS.md`, `ROUND3_ROADMAP.md` and `DEPLOYMENT_GUIDE.md`.

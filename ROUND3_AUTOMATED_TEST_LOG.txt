@@ -1,0 +1,148 @@
+BRIEFREADY V10.2 — ROUND 3 AUTOMATED TEST RUN
+Command: node --check app.js
+PASS — JavaScript syntax check
+
+Command: node smoke_test.js
+PASS — clinic vague request
+PASS — e-commerce request
+PASS — contradiction request
+All smoke tests passed. This does not replace browser and deployed-link acceptance testing.
+
+Command: node feature_test.js
+PASS — client reply maps to selected open decision
+PASS — platform conflict is flagged before confirmation
+PASS — payment scope conflict is flagged
+PASS — reply loop creates a blocked proposal when it conflicts with the request
+PASS — version diff detects added scope
+PASS — version diff detects modified scope
+PASS — version diff detects removed scope
+PASS — version diff attaches impact areas
+PASS — version diff links impact to deliverables and decisions
+PASS — scope diff blocks unrelated e-commerce-to-clinic project comparisons
+PASS — QA checks are generated from confirmed requirements
+PASS — each QA check retains source requirement evidence
+PASS — unconfirmed requirements are excluded from QA checks
+PASS — reply mapping keeps a line-wrapped sentence intact
+PASS — plural payment negation maps to integrations
+PASS — payment negation against original online-payment scope is flagged
+PASS — reply mapping creates a proposal but never auto-confirms it
+PASS — client-reported payment exclusion is removed from active functional requirements
+PASS — superseded payment deliverable remains traceable but excluded from active checklist
+PASS — client-confirmed payment exclusion removes the standalone payment QA check
+PASS — client-confirmed payment exclusion updates the e-commerce website QA scope
+PASS — existing QA pack is refreshed after client scope exclusion
+PASS — QA edits and test results for unaffected requirements are preserved
+PASS — generic clinic restatement is not falsely mapped to platform
+PASS — generic clinic restatement is never marked client-confirmed
+PASS — scope diff ignores a sentence split that preserves the same requirements
+PASS — scope diff recognises receptionist dashboard wording as one modification
+PASS — scope diff recognises SMS booking confirmation as a modification
+PASS — scope diff retains only the two genuinely removed statements
+PASS — QA TBD list removes a client-confirmed decision but keeps other unanswered decisions
+PASS — manual status change removes a now-unconfirmed requirement from an existing QA pack
+PASS — manual status change preserves unaffected QA edits, review state and test result
+PASS — scope promotion guard accepts only the exact revision that was compared
+PASS — same-domain e-commerce revisions remain comparable after the stale-diff guard
+All new feature tests passed. Browser interaction and manual acceptance testing are still required.
+
+Command: node quality_test.js
+PASS — consulting: every evidence quotation is an exact source substring
+PASS — consulting: no duplicate clarification questions
+PASS — mobile: every evidence quotation is an exact source substring
+PASS — mobile: no duplicate clarification questions
+PASS — ecommerce: every evidence quotation is an exact source substring
+PASS — ecommerce: no duplicate clarification questions
+PASS — clinic: every evidence quotation is an exact source substring
+PASS — clinic: no duplicate clarification questions
+PASS — consulting: website for business is confirmed independently of "modern"
+PASS — consulting: mobile-friendly is a confirmed explicit requirement
+PASS — consulting: content admin panel is one coherent deliverable
+PASS — mobile: campus event discovery is extracted
+PASS — mobile: event registration is extracted
+PASS — mobile: profile creation and notification are extracted
+PASS — e-commerce: one website deliverable only
+PASS — e-commerce: nested "soon" is not duplicated as vague term
+PASS — e-commerce: launch clarification is asked once
+PASS — clinic: target users are not incorrectly marked missing
+PASS — clinic: receptionist dashboard quotation is complete and exact
+PASS — clinic: two-month timeframe is preserved but exact calendar date remains open
+PASS — clinic: no QA case is generated for a timeline constraint
+PASS — clinic: receptionist QA check is specific to slot management
+PASS — clinic: appointment-slot dashboard is one coherent checklist deliverable
+PASS — e-commerce: product dashboard is labelled as a product-management deliverable
+PASS — clinic: irrelevant product-catalogue deliverable is absent
+PASS — all four domains expose named user groups as context
+PASS — named user-group context does not become an invented QA test
+PASS — mobile: next-semester timeframe is not double-classified as vague
+PASS — mobile: exact calendar-date clarification is generated for next semester
+PASS — clinic: role question mentions only clinic-relevant roles
+PASS — e-commerce: role question is commerce-specific
+PASS — consulting: content ownership question is website-specific
+PASS — campus: content ownership question is event-specific
+PASS — each domain gets a context-specific integration question
+PASS — mobile: stated timeframe appears once as a confirmed constraint
+PASS — clinic brief keeps functional requirements separate from context
+PASS — clinic brief preserves patients, receptionist and relative timeframe under context/constraints
+PASS — e-commerce brief lists customers as user-group context, not a functional requirement
+PASS — clinic: website QA check is clinic-specific
+PASS — consulting: business website QA check is consulting-specific
+PASS — mobile: mobile app QA check names event discovery and registration
+PASS — e-commerce: e-commerce QA check covers key requested flows without live charge
+PASS — an exact calendar deadline avoids a false missing-date question
+PASS — coverage: 8 confirmed + 2 unclear + 6 missing yields a transparent 50% resolved share
+PASS — coverage: one client-confirmed decision increases resolved share
+PASS — manual status: a requirement changed to Needs decision remains visible as an open item
+PASS — manual status: missing requirement is included in the exported brief open-decisions section
+PASS — consulting: every missing decision has a display title
+PASS — consulting: exported brief contains no undefined placeholders
+PASS — consulting: clarification question sources are populated
+PASS — consulting: all open analysis items have usable titles
+PASS — mobile: every missing decision has a display title
+PASS — mobile: exported brief contains no undefined placeholders
+PASS — mobile: clarification question sources are populated
+PASS — mobile: all open analysis items have usable titles
+PASS — ecommerce: every missing decision has a display title
+PASS — ecommerce: exported brief contains no undefined placeholders
+PASS — ecommerce: clarification question sources are populated
+PASS — ecommerce: all open analysis items have usable titles
+PASS — clinic: every missing decision has a display title
+PASS — clinic: exported brief contains no undefined placeholders
+PASS — clinic: clarification question sources are populated
+PASS — clinic: all open analysis items have usable titles
+All domain-analysis regression tests passed. Browser and public deployment checks remain separate.
+
+Command: node round3_feature_test.js
+PASS — multi-answer client message is split into separate decision statements
+PASS — three answer statements map to platform, authentication and deadline
+PASS — each proposal retains the original pasted reply and a batch identifier
+PASS — mapped reply requires and records an explicit reviewer confirmation
+PASS — replacing a confirmed decision preserves prior value in the audit trail
+PASS — conflicting reply cannot be confirmed without written review
+PASS — conflicting reply can be recorded after written human review
+PASS — gibberish reply remains unmapped even when a manual decision is selected
+PASS — decision confirmation independently rejects a manually forced gibberish answer
+PASS — short meaningful reply such as website only remains valid
+PASS — scope diff recognises controlled synonyms as a related modification
+PASS — modified scope match exposes its method and explanation
+PASS — change record links related decision categories and impact areas
+PASS — cross-domain project replacement remains blocked
+PASS — scope comparison preserves negation so inclusion and exclusion remain distinguishable
+PASS — gibberish scope revision is blocked before any misleading change summary is created
+PASS — a substantive revised project scope remains eligible for comparison
+PASS — each confirmed functional requirement gets three scenario types
+PASS — all QA scenarios retain exact source requirement and evidence links
+PASS — coverage metrics distinguish completed scenario sets from test execution
+PASS — regeneration preserves reviewer edits and results by requirement and scenario type
+PASS — clinic QA negative scenario is specific to missing doctor data and avoids fabricated records
+PASS — appointment booking edge scenario covers final-slot and duplicate-submit behaviour
+PASS — QA export summary reflects the same 2-pass, 1-fail, 12-not-tested state as the interface
+PASS — QA export includes individual current reviewer results and notes
+
+Round 3 feature tests: 25 passed, 0 failed.
+
+Static HTML audit:
+IDs: 52; unique: 52; duplicates: 0; missing direct refs: 0
+CSS brace balance: 396 open / 396 close
+
+SUMMARY: 3 smoke + 34 Round 2 feature + 63 quality + 25 Round 3 = 125/125 passed.
+Browser interaction and public Render deployment verification remain separate manual requirements.

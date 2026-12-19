@@ -1,4 +1,7 @@
-CODE STORM BriefReady Scope Control Room
-Build: V9.1 — state-consistency, stale-diff and local-privacy corrections
-Includes V9 conflict reconciliation, V8 scope-classification correction and V7 browser-finding fixes.
-Verification: 100 automated checks and 19 headless Chromium interaction checks passed. Participant browser acceptance and public deployment checks remain manual release gates.
+BriefReady CODE STORM Scope Control Room
+Build: V10.2 — Round 3 quality, usability and output-consistency release
+Three committed improvements retained: Client Reply Loop & Conflict Resolver; Scope Version Diff & Change Impact; Acceptance Criteria & QA Pack.
+Quality updates: input validation, domain-specific negative/edge QA scenarios, deterministic UI/export QA snapshot, persisted reviewer actions, native readable typography.
+Design constraint: original layout, component placement and colour palette retained; font families and type hierarchy refined for legibility.
+Automated checks: 125/125 passed (3 smoke + 34 Round 2 feature + 63 quality + 25 Round 3). Static HTML audit: 52 unique IDs, no duplicates or missing direct references; CSS braces balanced.
+Browser / deployed-link acceptance: not verified in this environment. The V10.2 Chromium navigation attempt was blocked by ERR_BLOCKED_BY_ADMINISTRATOR. The team must complete ROUND3_TEST_PLAN.md against the deployed V10.2 URL before submission.

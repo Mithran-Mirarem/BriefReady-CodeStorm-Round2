@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#171915" />
   <meta name="description" content="BriefReady turns vague client requests into evidence-linked, editable project briefs." />
-  <title>BriefReady — Scope Control Room</title>
+  <title>BriefReady — Scope Control Room | CODE STORM Round 3</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -27,13 +27,13 @@
       <button class="nav-item module-nav" id="changeNav"><span>⤢</span> Change ledger</button>
       <button class="nav-item module-nav" id="qaNav"><span>✓</span> Acceptance lab</button>
       <div class="sidebar-bottom"><span class="status-dot"></span><div><b>Private by design</b><small>Analysis runs in this browser.</small></div></div>
-      <div class="side-edition">CODE STORM <span>·</span> ROUND 02</div>
+      <div class="side-edition">CODE STORM <span>·</span> ROUND 03</div>
     </aside>
 
     <main class="main">
       <header class="topbar">
         <div class="breadcrumbs"><span class="crumb-muted">SCOPE CONTROL ROOM</span><span class="crumb-slash">/</span><b>Untitled project</b></div>
-        <div class="top-right"><span class="secure"><i></i> Local engine active</span><span class="avatar">CS</span></div>
+        <div class="top-right"><span class="secure"><i></i> Local rules engine · session recovery</span><span class="avatar">CS</span></div>
       </header>
 
       <section class="hero">
@@ -109,7 +109,7 @@
             </section>
 
             <section class="module-section" id="replyModule">
-              <div class="module-heading"><div><div class="step">01 / ROUND 1 IMPROVEMENT <span>· CLIENT REPLY LOOP</span></div><h2>Resolve what the client actually answered.</h2><p>Paste a reply from the client. BriefReady proposes which open decision it answers, flags potential conflicts and waits for a human confirmation.</p></div><span class="module-index">A</span></div>
+              <div class="module-heading"><div><div class="step">01 / ROUND 1 IMPROVEMENT <span>· CLIENT REPLY LOOP</span></div><h2>Resolve what the client actually answered.</h2><p>Paste a multi-part client reply. BriefReady separates answer statements, proposes decision mappings, keeps an audit trail and blocks unresolved conflicts until human review.</p></div><span class="module-index">A</span></div>
               <div class="module-panel panel">
                 <div class="module-input-head"><label class="field-label" for="replyText">CLIENT REPLY / MESSAGE</label><span class="input-private"><i></i> SOURCE PRESERVED</span></div>
                 <textarea id="replyText" class="module-textarea" rows="4" placeholder="Example: The first release should be a responsive website only. We do not need a native Android app. The launch target is 30 March 2027."></textarea>
@@ -119,7 +119,7 @@
             </section>
 
             <section class="module-section" id="changeModule">
-              <div class="module-heading"><div><div class="step">02 / ROUND 1 IMPROVEMENT <span>· SCOPE VERSION DIFF</span></div><h2>See exactly what changed in the scope.</h2><p>Save a baseline, paste the revised full request, and inspect added, removed or modified statements plus their likely impact areas.</p></div><span class="module-index">B</span></div>
+              <div class="module-heading"><div><div class="step">02 / ROUND 1 IMPROVEMENT <span>· SCOPE VERSION DIFF</span></div><h2>See exactly what changed in the scope.</h2><p>Compare approved scope versions using exact, resegmented and synonym-normalised lexical matching. Inspect explainable matches, changed requirements and suggested impact links.</p></div><span class="module-index">B</span></div>
               <div class="module-panel panel">
                 <div class="baseline-row"><div><span class="micro-label">CURRENT BASELINE</span><b id="baselineStatus">No baseline saved yet.</b></div><button class="secondary-button" id="saveBaselineBtn">Save current as baseline</button></div>
                 <label class="field-label" for="revisionInput">REVISED REQUEST / UPDATED SCOPE</label>
@@ -131,10 +131,10 @@
             </section>
 
             <section class="module-section" id="qaModule">
-              <div class="module-heading"><div><div class="step">03 / ROUND 1 IMPROVEMENT <span>· ACCEPTANCE CRITERIA & QA PACK</span></div><h2>Turn confirmed scope into verifiable checks.</h2><p>Suggested checks are generated only from confirmed requirements. Each check retains its source evidence; unclear and missing items remain TBD.</p></div><span class="module-index">C</span></div>
+              <div class="module-heading"><div><div class="step">03 / ROUND 1 IMPROVEMENT <span>· ACCEPTANCE CRITERIA & QA PACK</span></div><h2>Turn confirmed scope into verifiable checks.</h2><p>Generate positive, negative and edge-case test scenarios for confirmed functional requirements. Each scenario retains its source evidence; unclear and missing items remain TBD.</p></div><span class="module-index">C</span></div>
               <div class="module-panel panel">
-                <div class="module-toolbar qa-toolbar"><div><span class="count-pill" id="qaCount">0</span><span class="edit-hint"> source-linked checks</span></div><div><button class="primary-button small-primary" id="generateQaBtn">Generate QA pack ↗</button><button class="secondary-button" id="exportQaBtn">Export QA .txt ↓</button></div></div>
-                <div id="acceptanceList" class="qa-grid"><p class="empty-state">Generate checks after reviewing and confirming requirements.</p></div>
+                <div class="module-toolbar qa-toolbar"><div><span class="count-pill" id="qaCount">0</span><span class="edit-hint"> source-linked test scenarios</span></div><div><button class="primary-button small-primary" id="generateQaBtn">Generate QA pack ↗</button><button class="secondary-button" id="exportQaBtn">Export QA .txt ↓</button></div></div>
+                <div id="qaSummary" class="qa-summary"><p class="empty-state">Coverage and execution metrics appear after generating the QA pack.</p></div><div id="acceptanceList" class="qa-grid"><p class="empty-state">Generate checks after reviewing and confirming requirements.</p></div>
               </div>
             </section>
           </section>
@@ -149,7 +149,7 @@
           <div class="right-footer"><span class="status-dot"></span> Built for clearer project starts.</div>
         </aside>
       </section>
-      <footer class="footer"><span>BRIEFREADY <b>/</b> SCOPE CONTROL ROOM</span><span>CODE STORM · ROUND 02 · SOURCE → DECISION → TEST</span></footer>
+      <footer class="footer"><span>BRIEFREADY <b>/</b> SCOPE CONTROL ROOM</span><span>CODE STORM · ROUND 03 · SOURCE → DECISION → TEST</span></footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

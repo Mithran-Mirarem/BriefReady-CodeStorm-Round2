@@ -1,14 +1,19 @@
-BRIEFREADY V10.2 — ROUND 3 AUTOMATED TEST RUN
-Command: node --check app.js
-PASS — JavaScript syntax check
+BRIEFREADY V10.3 — CODE STORM ROUND 3 AUTOMATED TEST RUN
+Date: 19 December 2026
 
-Command: node smoke_test.js
+Commands:
+  node --check app.js
+  node smoke_test.js
+  node feature_test.js
+  node quality_test.js
+  node round3_feature_test.js
+
+JavaScript syntax check: PASS
+
 PASS — clinic vague request
 PASS — e-commerce request
 PASS — contradiction request
 All smoke tests passed. This does not replace browser and deployed-link acceptance testing.
-
-Command: node feature_test.js
 PASS — client reply maps to selected open decision
 PASS — platform conflict is flagged before confirmation
 PASS — payment scope conflict is flagged
@@ -44,8 +49,6 @@ PASS — manual status change preserves unaffected QA edits, review state and te
 PASS — scope promotion guard accepts only the exact revision that was compared
 PASS — same-domain e-commerce revisions remain comparable after the stale-diff guard
 All new feature tests passed. Browser interaction and manual acceptance testing are still required.
-
-Command: node quality_test.js
 PASS — consulting: every evidence quotation is an exact source substring
 PASS — consulting: no duplicate clarification questions
 PASS — mobile: every evidence quotation is an exact source substring
@@ -110,8 +113,6 @@ PASS — clinic: exported brief contains no undefined placeholders
 PASS — clinic: clarification question sources are populated
 PASS — clinic: all open analysis items have usable titles
 All domain-analysis regression tests passed. Browser and public deployment checks remain separate.
-
-Command: node round3_feature_test.js
 PASS — multi-answer client message is split into separate decision statements
 PASS — three answer statements map to platform, authentication and deadline
 PASS — each proposal retains the original pasted reply and a batch identifier
@@ -122,12 +123,17 @@ PASS — conflicting reply can be recorded after written human review
 PASS — gibberish reply remains unmapped even when a manual decision is selected
 PASS — decision confirmation independently rejects a manually forced gibberish answer
 PASS — short meaningful reply such as website only remains valid
+PASS — off-topic phrase cannot be manually mapped to target users and roles
+PASS — decision confirmation independently rejects an answer unrelated to its selected decision
+PASS — valid concise platform answer passes topic relevance
 PASS — scope diff recognises controlled synonyms as a related modification
 PASS — modified scope match exposes its method and explanation
 PASS — change record links related decision categories and impact areas
 PASS — cross-domain project replacement remains blocked
 PASS — scope comparison preserves negation so inclusion and exclusion remain distinguishable
 PASS — gibberish scope revision is blocked before any misleading change summary is created
+PASS — mixed natural words plus an embedded random alphanumeric token are blocked
+PASS — repeated low-information filler words are blocked as a scope revision
 PASS — a substantive revised project scope remains eligible for comparison
 PASS — each confirmed functional requirement gets three scenario types
 PASS — all QA scenarios retain exact source requirement and evidence links
@@ -138,11 +144,6 @@ PASS — appointment booking edge scenario covers final-slot and duplicate-submi
 PASS — QA export summary reflects the same 2-pass, 1-fail, 12-not-tested state as the interface
 PASS — QA export includes individual current reviewer results and notes
 
-Round 3 feature tests: 25 passed, 0 failed.
+Round 3 feature tests: 30 passed, 0 failed.
 
-Static HTML audit:
-IDs: 52; unique: 52; duplicates: 0; missing direct refs: 0
-CSS brace balance: 396 open / 396 close
-
-SUMMARY: 3 smoke + 34 Round 2 feature + 63 quality + 25 Round 3 = 125/125 passed.
-Browser interaction and public Render deployment verification remain separate manual requirements.
+SUMMARY: 3 smoke + 34 Round 2 feature + 63 quality + 30 Round 3 = 130/130 passed.

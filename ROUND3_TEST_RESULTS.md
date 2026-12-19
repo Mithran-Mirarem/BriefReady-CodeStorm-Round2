@@ -1,4 +1,4 @@
-# Round 3 Test Results — V10.2
+# Round 3 Test Results — V10.3
 
 ## Automated logic tests
 
@@ -17,23 +17,23 @@ node round3_feature_test.js
 | Core smoke suite | 3 | 3 passed |
 | Round 2 feature regression suite | 34 | 34 passed |
 | Domain and accuracy regression suite | 63 | 63 passed |
-| Round 3 feature suite | 25 | 25 passed |
-| **Total** | **125** | **125 passed** |
+| Round 3 feature suite | 30 | 30 passed |
+| **Total** | **130** | **130 passed** |
 
-Round 3-specific checks include multi-answer reply mapping, source/batch provenance, human conflict review, previous-answer audit, rejection of opaque reply tokens even on the manual mapping path, rejection of gibberish scope revisions, synonym-aware matching, cross-domain blocking, three QA scenario types per confirmed requirement, requirement-specific negative/edge scenario wording, and QA export parity with on-screen execution metrics and per-scenario results.
+New V10.3 regression checks cover manual mapping of an unrelated phrase, a direct attempt to force an unrelated answer into a decision, acceptance of the concise valid answer “Website only”, rejection of mixed ordinary words plus an embedded random alphanumeric token, rejection of repeated low-information filler, and continued acceptance of substantive scope revisions.
 
 ## Static checks
 
-The HTML audit found 52 unique element IDs, no duplicate IDs and no missing references among the directly queried JavaScript element IDs. CSS braces are balanced. `node --check app.js` passed.
+The source retains the previously audited 52 unique HTML IDs, no duplicate IDs and no missing direct references among the directly queried JavaScript element IDs. CSS braces are balanced. `node --check app.js` passed.
 
 ## Browser / public deployment boundary
 
-A Chromium/Playwright acceptance run was attempted against a local static server. Browser navigation was blocked by the execution environment with `ERR_BLOCKED_BY_ADMINISTRATOR`. Therefore, no V10.2 browser-interaction pass count is claimed. The earlier V9.1 19/19 headless-browser result applies to the previous Round 2 build only and is not reused as V10.2 evidence.
+Chromium/Playwright navigation remains blocked in the authoring environment with `ERR_BLOCKED_BY_ADMINISTRATOR`. Therefore, no V10.3 browser-interaction pass count is claimed. The earlier V9.1 19/19 browser result applies to the previous Round 2 build only and is not reused as V10.3 evidence.
 
-The team must execute `ROUND3_TEST_PLAN.md` on the deployed Render URL in a signed-out/incognito browser, including the full workflow, both bad-input examples, refresh recovery, 390px mobile layout, clipboard/export and latest-deploy verification.
+The team must execute `ROUND3_TEST_PLAN.md` against the deployed Render URL in a signed-out/incognito browser, including the exact bad-input examples, valid concise answer, refresh recovery, 390px mobile layout, clipboard/export and the three improvement workflows.
 
 ## Known unverified items
 
-- Public Render deployment of V10.2; it requires pushing this source and confirming the latest Render deploy references the new commit.
+- Public Render deployment of V10.3; push this source and confirm the latest Render deployment references the new commit.
 - Incognito and mobile browser acceptance on the deployed build.
 - Real-user testing with people outside the development team.

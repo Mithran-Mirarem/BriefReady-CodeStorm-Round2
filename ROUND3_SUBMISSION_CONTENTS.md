@@ -6,7 +6,7 @@ Use this document as the source for the Round 3 form. Verify the final deployed 
 
 https://briefready-codestorm-round2.onrender.com
 
-**Deployment condition:** This is the existing Render service address. It must not be described as serving V10.2 until the Round 3 commit is pushed, Render reports a successful deployment of that commit, and the public URL is checked in an incognito browser.
+**Deployment condition:** This is the existing Render service address. It must not be described as serving V10.3 until the Round 3 commit is pushed, Render reports a successful deployment of that commit, and the public URL is checked in an incognito browser.
 
 ## Final source-code repository
 
@@ -22,7 +22,7 @@ https://github.com/Mithran-Mirarem/BriefReady-CodeStorm-Round2
 - Maintain an editable deliverables checklist with manual additions.
 - Copy or export the project brief and QA pack as text files.
 - Split a multi-part client reply into separate answer proposals and retain the original reply as provenance.
-- Map readable reply statements to decisions automatically where rules match, or manually when the mapping is unclear; obvious gibberish and opaque tokens are blocked before mapping and confirmation.
+- Map readable reply statements to decisions automatically where rules match, or manually when the mapping is unclear; obvious gibberish and opaque tokens are blocked before mapping and confirmation; manual mapping must also be relevant to the selected decision topic.
 - Flag selected contradictions and require a written human review note before confirming a conflict.
 - Preserve prior confirmed answers and record confirmation, replacement and rejection events in the decision audit history.
 - Compare a saved baseline with a revised scope; identify added, removed and modified statements.
@@ -69,11 +69,11 @@ Latest automated local test run:
 - Core smoke suite: 3/3 passed.
 - Round 2 feature regression suite: 34/34 passed.
 - Domain and accuracy regression suite: 63/63 passed.
-- Round 3 feature suite: 25/25 passed.
-- Total: 125/125 automated logic checks passed.
+- Round 3 feature suite: 30/30 passed.
+- Total: 130/130 automated logic checks passed.
 - Static audit: 52 unique HTML IDs, no duplicate IDs and no missing direct JavaScript ID references; CSS brace counts balanced.
 
-**Browser testing limitation:** A Chromium acceptance run was attempted against a local copy, but navigation was blocked by the authoring environment (`ERR_BLOCKED_BY_ADMINISTRATOR`). No V10.2 browser-interaction pass count is claimed. The earlier 19/19 browser result belongs to V9.1 and is not evidence for V10.2. The team must run `ROUND3_TEST_PLAN.md` against the deployed V10.2 build, including incognito access, refresh recovery, mobile layout, repeated actions, all three improvements and exports. Do not claim those browser checks passed until actually completed.
+**Browser testing limitation:** A Chromium acceptance run was attempted against a local copy, but navigation was blocked by the authoring environment (`ERR_BLOCKED_BY_ADMINISTRATOR`). No V10.3 browser-interaction pass count is claimed. The earlier 19/19 browser result belongs to V9.1 and is not evidence for V10.3. The team must run `ROUND3_TEST_PLAN.md` against the deployed V10.3 build, including incognito access, refresh recovery, mobile layout, repeated actions, all three improvements and exports. Do not claim those browser checks passed until actually completed.
 
 ## Known limitations
 
@@ -82,7 +82,7 @@ Latest automated local test run:
 - Negative and edge QA scenarios are requirement-aware suggestions for supported requirement types and conservative templates otherwise; they still require reviewer adaptation and actual execution.
 - There is no multi-user collaboration, permanent project history, cloud synchronisation, account system or automated client messaging.
 - Browser clipboard access depends on permissions; use text export fallback if needed.
-- V10.2 public deployment remains pending until the Round 3 source is pushed and Render deploys the new commit.
+- V10.3 public deployment remains pending until the Round 3 source is pushed and Render deploys the new commit.
 
 ## Product roadmap
 
@@ -94,4 +94,4 @@ The Round 1 planned allocation was V P Mithramoorthy 40%, Dinesh S 30% and Jaiad
 
 ## Assistance and integrity disclosure
 
-ChatGPT assistance was used for implementation refinement, test design and documentation. The team is responsible for reviewing, understanding, testing and explaining the final application. The current product does not call a hosted AI model or external analysis API.
+ChatGPT assistance was used for implementation refinement, test design and documentation. The team is responsible for reviewing, understanding, testing and explaining the final application. The current product does not call a hosted AI model or external analysis API. V10.3 also blocks manual reply mappings that do not match the selected decision category and rejects mixed alphanumeric noise / repeated filler before scope comparison. These are bounded quality heuristics, not semantic verification.

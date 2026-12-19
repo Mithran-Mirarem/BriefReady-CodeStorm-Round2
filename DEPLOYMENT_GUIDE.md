@@ -22,4 +22,4 @@ BriefReady is a static HTML/CSS/JavaScript app. No build step, backend or enviro
 6. Complete the relevant scenarios in `ROUND3_TEST_PLAN.md`.
 7. Record the exact deployed commit hash and test evidence in the final report.
 
-Do not submit the old live URL as proof that the new code is deployed until Render's latest deploy shows the Round 3 commit and the public page reflects V10.2.
+Do not submit the old live URL as proof that the new code is deployed until Render's latest deploy shows the Round 3 commit and the public page reflects V10.3.

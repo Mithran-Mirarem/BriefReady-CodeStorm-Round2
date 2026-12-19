@@ -1,6 +1,6 @@
 # BriefReady — Scope Control Room (CODE STORM Round 3)
 
-**Release:** V10.2 Round 3 quality, typography and output-consistency release  
+**Release:** V10.3 Round 3 input-relevance and revision-quality hardening release  
 **Team:** CODE STORM  
 **Live service:** https://briefready-codestorm-round2.onrender.com  
 **Source repository:** https://github.com/Mithran-Mirarem/BriefReady-CodeStorm-Round2
@@ -93,8 +93,8 @@ On Windows, double-click `RUN_TESTS.bat` to run the same sequence.
 - Round 2 core smoke tests: 3
 - Round 2 feature regression tests: 34
 - Round 2 domain/accuracy regression tests: 63
-- Round 3 feature tests: 25
-- **Total: 125 automated checks; the latest local run passed all 125.**
+- Round 3 feature tests: 30
+- **Total: 130 automated checks; the latest local run passed all 130.**
 
 The previous V9.1 19/19 headless Chromium interaction result applies to the earlier Round 2 build, not automatically to this Round 3 update. A Chromium acceptance run was attempted in the authoring container, but navigation was blocked with `ERR_BLOCKED_BY_ADMINISTRATOR`. No Round 3 browser-interaction pass count is claimed. The team must complete the manual browser and deployed-URL acceptance checks listed in `ROUND3_TEST_PLAN.md` before claiming public end-to-end browser testing passed.
 

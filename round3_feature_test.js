@@ -6,7 +6,7 @@ const source = fs.readFileSync(__dirname + '/app.js', 'utf8');
 const purePart = source.slice(0, source.indexOf('// Core request-to-brief workflow'));
 const context = { console, Math, Set, String, RegExp, Date };
 vm.createContext(context);
-vm.runInContext(purePart + `\nthis.api = { analyzeRequest, splitReplySegments, validateReplySegment, validateScopeRevision, mapClientReply, recordClientDecision, compareScopeVersions, buildAcceptanceChecks, calculateQaCoverage, buildQAPackText, reconcileAcceptanceChecks };`, context);
+vm.runInContext(purePart + `\nthis.api = { analyzeRequest, splitReplySegments, validateReplySegment, validateReplyTopic, validateScopeRevision, mapClientReply, recordClientDecision, compareScopeVersions, buildAcceptanceChecks, calculateQaCoverage, buildQAPackText, reconcileAcceptanceChecks };`, context);
 const api = context.api;
 let passed = 0, failed = 0;
 function check(name, ok, detail='') {
@@ -41,6 +41,11 @@ check('gibberish reply remains unmapped even when a manual decision is selected'
 const forcedJunk=api.recordClientDecision(analysis,{gapKey:'platform',answer:junkReply,state:'proposed',conflicts:[]});
 check('decision confirmation independently rejects a manually forced gibberish answer', !forcedJunk.ok);
 check('short meaningful reply such as website only remains valid', api.validateReplySegment('Website only').ok);
+const offTopicManual=api.mapClientReply('code encoders','target');
+check('off-topic phrase cannot be manually mapped to target users and roles', offTopicManual.length===1 && offTopicManual[0].state==='unmapped' && !offTopicManual[0].gapKey);
+const forcedOffTopic=api.recordClientDecision(analysis,{gapKey:'target',answer:'code encoders',state:'proposed',conflicts:[]});
+check('decision confirmation independently rejects an answer unrelated to its selected decision', !forcedOffTopic.ok && /does not appear to answer/i.test(forcedOffTopic.reason));
+check('valid concise platform answer passes topic relevance', api.validateReplyTopic('platform','Website only').ok);
 
 // Improvement 2: synonym-normalised matching and explainable change links.
 const base = 'The receptionist can manage appointment bookings on the clinic website.';
@@ -56,6 +61,11 @@ check('scope comparison preserves negation so inclusion and exclusion remain dis
 const junkRevision='ljehnkohfhejf';
 const junkDiff=api.compareScopeVersions(base,junkRevision);
 check('gibberish scope revision is blocked before any misleading change summary is created', junkDiff.blocked===true && junkDiff.validationBlocked===true && junkDiff.added===0 && junkDiff.removed===0 && junkDiff.modified===0 && junkDiff.changes.length===0);
+const mixedNoise='code encoders ok no ok no ahuiefhi3jfh';
+const mixedNoiseDiff=api.compareScopeVersions(base,mixedNoise);
+check('mixed natural words plus an embedded random alphanumeric token are blocked', mixedNoiseDiff.blocked===true && mixedNoiseDiff.validationBlocked===true && mixedNoiseDiff.changes.length===0);
+const fillerNoiseDiff=api.compareScopeVersions(base,'code encoders ok no ok no');
+check('repeated low-information filler words are blocked as a scope revision', fillerNoiseDiff.blocked===true && fillerNoiseDiff.validationBlocked===true && fillerNoiseDiff.changes.length===0);
 check('a substantive revised project scope remains eligible for comparison', api.validateScopeRevision('The clinic website will include patient registration, online appointment booking and receptionist schedule management.').ok);
 
 // Improvement 3: positive, negative and edge scenarios with traceable coverage metrics.

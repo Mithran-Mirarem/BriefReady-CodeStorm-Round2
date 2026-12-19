@@ -1,6 +1,15 @@
-# Round 3 Changelog — BriefReady V10.2
+# Round 3 Changelog — BriefReady V10.3
 
 Build window work recorded for the Round 3 final-build submission. This release continues the exact three improvements committed in Round 1 and Round 2; it does not introduce a new product direction.
+
+## V10.3 final input-relevance and revision-quality hardening
+
+- Added decision-topic relevance checks for manual reply mapping across target users, platform, accounts, content ownership, integrations, deadline, budget and acceptance criteria.
+- Repeated the topic-relevance check inside the decision-confirmation function so a manually constructed or stale proposal cannot bypass the UI guard.
+- Scope revisions now reject mixed alphanumeric noise embedded inside words (for example, random IDs appended to ordinary phrases) and repeated low-information filler sequences before any diff is calculated.
+- Kept concise meaningful reply text such as “Website only” valid for the platform decision.
+- Added regression tests for the exact final manual-test inputs: unrelated “code encoders” reply mapping and the mixed gibberish scope revision “code encoders ok no ok no ahuiefhi3jfh”.
+- Preserved the baseline and emitted no added / removed / modified change summary for rejected revisions.
 
 ## Improvement 1 — Client Reply Loop & Conflict Resolver
 
@@ -53,3 +62,10 @@ Build window work recorded for the Round 3 final-build submission. This release 
 - Impact inference remains suggestion-only.
 - Negative and edge QA scenarios are templates and require reviewer adaptation and actual execution.
 - Automated browser interaction for this V10.2 package could not be run in the current authoring container because its browser launch was blocked. Do not reuse V9.1 browser results as proof of V10.2 browser success. Participant browser acceptance on the public Render build is still required.
+
+
+## V10.3 explicit limits
+
+- The relevance checks are bounded keyword rules, not semantic understanding. A relevant-sounding answer may still be incorrect or untrue; human review remains mandatory.
+- Revision-quality checks are lightweight heuristics and may reject some unusual but legitimate text; users should paste a clear, complete revised scope instead of short filler.
+- Browser and deployed-link acceptance still must be completed by the team.

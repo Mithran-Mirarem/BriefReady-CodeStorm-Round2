@@ -1,4 +1,4 @@
-# BriefReady V10.2 — Technical Architecture
+# BriefReady V10.3 — Technical Architecture
 
 ## Runtime overview
 
@@ -53,7 +53,7 @@ Browser
 
 ### Client reply mapping
 
-Segmentation uses sentence punctuation, semicolons, explicit bullets and a narrow set of comma-led decision introducers. Phrase rules map each segment to one decision category when the wording is sufficiently explicit. Ambiguous or multi-category statements remain unmapped for reviewer selection. Duplicate reply segments are ignored when the same mapped category and normalized answer already exist in the review list.
+Segmentation uses sentence punctuation, semicolons, explicit bullets and a narrow set of comma-led decision introducers. Phrase rules map each segment to one decision category when the wording is sufficiently explicit. Ambiguous or multi-category statements remain unmapped for reviewer selection. Manual mapping is checked against the selected decision category, and confirmation independently repeats that relevance check so an unrelated phrase cannot be forced into a decision. Duplicate reply segments are ignored when the same mapped category and normalized answer already exist in the review list.
 
 Conflict checks cover selected platform, account-access, payment and timeline boundaries plus conflicting prior confirmed answers. A conflict cannot be confirmed until the reviewer marks it for review and enters a clarification note. This is a deterministic gate, not exhaustive contradiction detection.
 

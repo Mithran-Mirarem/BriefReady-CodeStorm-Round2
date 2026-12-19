@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * BriefReady / CODE STORM — Scope Control Room / V10.2 Round 3
+ * BriefReady / CODE STORM — Scope Control Room / V10.3 Round 3
  * Deterministic, browser-local product. This build deepens the three committed
  * improvements: client reply resolution, scope version diff, and requirement-
  * linked acceptance / QA checks, with tab-scoped refresh recovery.
@@ -432,21 +432,57 @@ function looksLikeOpaqueOrGibberish(text){
   const suspiciousLong=words.filter(w=>w.length>=10&&!/[aeiou]/i.test(w)||w.length>=12&&((w.match(/[aeiou]/ig)||[]).length/w.length)<0.29);
   return suspiciousLong.length>0;
 }
+function containsRevisionNoise(raw){
+  const tokens=raw.match(/[a-z0-9]+/ig)||[];
+  // Mixed alphabetic/numeric strings embedded in a word are usually pasted IDs or random input.
+  // Common technology labels such as HTML5 remain valid because the digit is terminal.
+  if(tokens.some(token=>/[a-z]{3,}\d+[a-z]{2,}/i.test(token)))return true;
+  const words=(raw.toLowerCase().match(/[a-z]+(?:['-][a-z]+)*/g)||[]);
+  const lowSignal=new Set(['ok','okay','yes','no','yeah','nah','fine','hmm']);
+  const fillerCount=words.filter(w=>lowSignal.has(w)).length;
+  if(fillerCount>=4 && fillerCount/Math.max(words.length,1)>=0.28)return true;
+  // Catch repeated short filler sequences such as "ok no ok no" even when surrounded by words.
+  if(/\b(?:ok|okay|yes|no)(?:\W+)(?:ok|okay|yes|no)(?:\W+)(?:ok|okay|yes|no)(?:\W+)(?:ok|okay|yes|no)\b/i.test(raw))return true;
+  return false;
+}
 function validateReplySegment(text){
   const raw=String(text||'').trim();
   if(raw.length<2)return {ok:false,reason:"This reply is too short to review. Paste the client's actual answer or clarification."};
-  if(looksLikeOpaqueOrGibberish(raw))return {ok:false,reason:"This reply does not look like readable client wording. Replace it with the client's actual answer before mapping or confirming a decision."};
+  if(looksLikeOpaqueOrGibberish(raw)||containsRevisionNoise(raw))return {ok:false,reason:"This reply does not look like readable client wording. Replace it with the client's actual answer before mapping or confirming a decision."};
   const words=raw.match(/[a-z]+(?:['-][a-z]+)*/ig)||[];
   if(!words.length)return {ok:false,reason:'This reply needs readable client wording; numbers or symbols alone cannot resolve a decision.'};
+  return {ok:true};
+}
+function validateReplyTopic(gapKey,text){
+  const raw=String(text||'').toLowerCase();
+  const topicPatterns={
+    target:/\b(patient|patients|receptionist|doctor|doctors|student|students|customer|customers|visitor|visitors|employee|employees|staff|administrator|admin|consultant|consultants|users?|people|public|roles?)\b/,
+    platform:/\b(website|web|browser|mobile|android|ios|desktop|tablet|app|application|responsive|platform|device|devices|native)\b/,
+    auth:/\b(login|log in|sign in|sign-in|authentication|accounts?|permissions?|roles?|access|no login|without accounts?)\b/,
+    content:/\b(content|data|records?|profiles?|products?|services|doctors|events|images|copy|ownership|owner|provide|provided|maintain|maintained|approve|approved|publish|published|upload|manage)\b/,
+    integrations:/\b(api|integration|integrations|provider|providers|payment|payments|email|sms|notification|notifications|push|crm|razorpay|stripe|paypal|paytm|twilio|sendgrid|firebase|third.party|external|no integrations?|no payments?)\b/,
+    deadline:/\b(deadline|launch|deliver|delivery|ready|date|by|before|within|days?|weeks?|months?|semester|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|20\d{2})\b/,
+    budget:/\b(budget|cost|price|spend|estimate|amount|inr|usd|rs\.?|rupees?)\b|[₹$]\s?\d/,
+    acceptance:/\b(acceptance|success|criteria|complete|completion|done|pass|passed|test|tests|verified|verification)\b/
+  };
+  const pattern=topicPatterns[gapKey];
+  if(!pattern)return {ok:false,reason:'Choose a supported project decision before mapping this reply.'};
+  if(!pattern.test(raw)){
+    const label=missingPrompts.find(m=>m.key===gapKey)?.label||'selected decision';
+    return {ok:false,reason:`This reply does not appear to answer “${label}”. Choose a related client statement or leave it unmapped.`};
+  }
   return {ok:true};
 }
 function validateScopeRevision(text){
   const raw=String(text||'').trim();
   if(raw.length<12)return {ok:false,reason:'The revision is too short. Paste the updated project scope, not a single token or isolated label.'};
-  if(looksLikeOpaqueOrGibberish(raw))return {ok:false,reason:"The revision does not look like readable project-scope text. No comparison was performed; paste the client's actual revised scope."};
+  if(looksLikeOpaqueOrGibberish(raw)||containsRevisionNoise(raw))return {ok:false,reason:"The revision contains unreadable or low-information text. No comparison was performed; paste the client's actual revised project scope."};
   const words=raw.match(/[a-z]+(?:['-][a-z]+)*/ig)||[];
   const unique=new Set(words.map(w=>w.toLowerCase()));
-  if(words.length<3||unique.size<3||words.join('').length<12)return {ok:false,reason:'The revision is too short to represent a project scope. Include at least three meaningful words and enough context to compare the project.'};
+  const stop=new Set(['the','a','an','and','or','but','to','of','in','on','for','with','from','by','as','is','are','was','were','be','been','will','would','should','could','can','we','our','it','this','that','these','those','they','their','you','your','i','me','my','no','not','only','also','then','than','there','here']);
+  const contentWords=words.map(w=>w.toLowerCase()).filter(w=>!stop.has(w));
+  const contentUnique=new Set(contentWords);
+  if(words.length<3||unique.size<3||contentUnique.size<3||words.join('').length<12)return {ok:false,reason:'The revision is too short or lacks enough project-specific detail. Paste the updated project scope with its main features, users or constraints so the comparison is meaningful.'};
   return {ok:true};
 }
 
@@ -527,6 +563,10 @@ function mapClientReply(reply, selectedGap='auto'){
     let gapKey=selectedGap!=='auto'?selectedGap:matchGapForAnswer(chunk);
     if(Array.isArray(gapKey))gapKey=gapKey.length===1?gapKey[0]:null;
     const gap=gapKey&&missingPrompts.find(m=>m.key===gapKey);
+    if(gap && selectedGap!=='auto'){
+      const topic=validateReplyTopic(gapKey,chunk);
+      if(!topic.ok){proposals.push({id:makeId('reply'),gapKey:null,gapTitle:'Needs relevant mapping',answer:chunk,state:'unmapped',conflicts:[],createdAt:new Date().toISOString(),batchId,sourceReply,mappingNote:topic.reason});return;}
+    }
     if(!gap){
       proposals.push({id:makeId('reply'),gapKey:null,gapTitle:'Needs manual mapping',answer:chunk,state:'unmapped',conflicts:[],createdAt:new Date().toISOString(),batchId,sourceReply,mappingNote:'This statement does not clearly answer an open project decision. Choose a decision manually only if the client intended it as an answer.'});
       return;
@@ -542,6 +582,8 @@ function recordClientDecision(a, proposal, confirmedAt=new Date().toISOString())
   if(!a||!proposal||!proposal.gapKey)return {ok:false,reason:'A mapped decision is required.'};
   const answerQuality=validateReplySegment(proposal.answer);
   if(!answerQuality.ok)return {ok:false,reason:answerQuality.reason};
+  const topicQuality=validateReplyTopic(proposal.gapKey,proposal.answer);
+  if(!topicQuality.ok)return {ok:false,reason:topicQuality.reason};
   if(proposal.state==='client-confirmed')return {ok:false,duplicate:true,reason:'This proposal is already confirmed.'};
   if((proposal.conflicts||[]).length&&(!proposal.conflictReviewed||String(proposal.resolutionNote||'').trim().length<8))return {ok:false,blocked:true,reason:'A conflict requires a human review note of at least eight characters.'};
   const gap=missingPrompts.find(m=>m.key===proposal.gapKey);if(!gap)return {ok:false,reason:'The selected decision type is not supported.'};
@@ -870,7 +912,7 @@ $('replyResultList').addEventListener('input',e=>{
 });
 $('replyResultList').addEventListener('click',e=>{
   const review=e.target.closest('[data-reply-review]'); const confirm=e.target.closest('[data-reply-confirm]'); const reject=e.target.closest('[data-reply-reject]'); const map=e.target.closest('[data-reply-map]');
-  if(map){const idx=Number(map.dataset.replyMap),p=replyProposals[idx],select=$(`replyManual-${idx}`),key=select?.value;if(!p||!key){showToast('Choose the decision this reply statement answers.');return;}const quality=validateReplySegment(p.answer);if(!quality.ok){showToast(quality.reason);return;}const gap=missingPrompts.find(m=>m.key===key);if(!gap)return;p.gapKey=key;p.gapTitle=gap.label;p.mappingMode='manual';p.state='proposed';p.mappingNote='Manually mapped by the reviewer. Confirm the client intended this answer for the selected decision.';p.conflicts=detectReplyConflicts(key,p.answer,currentAnalysis.text,currentAnalysis.clientDecisions||[]);p.conflictReviewed=false;p.resolutionNote='';renderReplyProposals();persistSessionState();showToast('Manual mapping applied. Review any conflict before confirming.');return;}
+  if(map){const idx=Number(map.dataset.replyMap),p=replyProposals[idx],select=$(`replyManual-${idx}`),key=select?.value;if(!p||!key){showToast('Choose the decision this reply statement answers.');return;}const quality=validateReplySegment(p.answer);if(!quality.ok){showToast(quality.reason);return;}const topic=validateReplyTopic(key,p.answer);if(!topic.ok){showToast(topic.reason);return;}const gap=missingPrompts.find(m=>m.key===key);if(!gap)return;p.gapKey=key;p.gapTitle=gap.label;p.mappingMode='manual';p.state='proposed';p.mappingNote='Manually mapped by the reviewer. Confirm the client intended this answer for the selected decision.';p.conflicts=detectReplyConflicts(key,p.answer,currentAnalysis.text,currentAnalysis.clientDecisions||[]);p.conflictReviewed=false;p.resolutionNote='';renderReplyProposals();persistSessionState();showToast('Manual mapping applied. Review any conflict before confirming.');return;}
   if(review){const p=replyProposals[Number(review.dataset.replyReview)];if(p){p.conflictReviewed=true;p.resolutionNote='';renderReplyProposals();showToast('Enter the client clarification before confirming this conflict.');}}
   if(confirm){const p=replyProposals[Number(confirm.dataset.replyConfirm)];const outcome=recordClientDecision(currentAnalysis,p);if(!outcome.ok){showToast(outcome.reason);return;}if(acceptanceChecks.length)acceptanceChecks=reconcileAcceptanceChecks(currentAnalysis,acceptanceChecks);renderResults(currentAnalysis);renderReplyProposals();persistSessionState();showToast(outcome.previous?'Client decision updated. Previous value retained in the audit trail.':'Client-reported decision recorded with source history.');}
   if(reject){const idx=Number(reject.dataset.replyReject),p=replyProposals[idx];if(p&&currentAnalysis){currentAnalysis.decisionHistory=currentAnalysis.decisionHistory||[];currentAnalysis.decisionHistory.push({id:makeId('decision-event'),gapKey:p.gapKey||null,gapTitle:p.gapTitle||'Unmapped client reply',action:'rejected',previousAnswer:'',answer:p.answer,resolutionNote:'Proposal rejected by reviewer; no scope change was applied.',sourceReply:p.sourceReply||p.answer,confirmedAt:new Date().toISOString()});}replyProposals.splice(idx,1);renderReplyProposals();persistSessionState();showToast('Proposal rejected; no scope change was applied. The review action was retained.');}
